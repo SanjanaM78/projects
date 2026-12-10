@@ -1,0 +1,18 @@
+Check connection 
+
+<%
+On Error Resume Next
+
+Dim cn
+Set cn = GetConnection()
+
+If Err.Number <> 0 Then
+    Response.Write "Database connection failed."
+    Response.Write "<br>Error: " & Server.HTMLEncode(Err.Description)
+Else
+    Response.Write "Database connected successfully!"
+    cn.Close
+End If
+
+Set cn = Nothing
+%>

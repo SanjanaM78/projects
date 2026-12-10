@@ -1,0 +1,51 @@
+Db
+
+<%
+' MySQL ODBC 5.1 connection settings
+Const DB_DRIVER = "MySQL ODBC 5.1 Driver"
+Const DB_SERVER = "localhost"
+Const DB_NAME = "conference_booking"
+Const DB_USER = "root"
+Const DB_PASSWORD = ""
+
+Function GetConnection()
+    Dim cn, connectionString
+
+    Set cn = Server.CreateObject("ADODB.Connection")
+
+    connectionString = "Driver={" & DB_DRIVER & "};" & _
+        "Server=" & DB_SERVER & ";" & _
+        "Database=" & DB_NAME & ";" & _
+        "User=" & DB_USER & ";" & _
+        "Password=" & DB_PASSWORD & ";" & _
+        "Option=3;"
+
+    cn.Open connectionString
+
+    Set GetConnection = cn
+End Function
+
+Function NewCommand(cn, sqlText)
+    Dim cmd
+
+    Set cmd = Server.CreateObject("ADODB.Command")
+    Set cmd.ActiveConnection = cn
+
+    cmd.CommandType = 1
+    cmd.CommandText = sqlText
+
+    Set NewCommand = cmd
+End Function
+
+Sub AddParam(cmd, dataType, size, value)
+    Dim p
+
+    If size > 0 Then
+        Set p = cmd.CreateParameter("", dataType, 1, size, value)
+    Else
+        Set p = cmd.CreateParameter("", dataType, 1, , value)
+    End If
+
+    cmd.Parameters.Append p
+End Sub
+%>
